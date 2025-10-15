@@ -1,55 +1,55 @@
-# Proyecto 4: Sistema de Alerta de Seguridad Serverless en AWS
+# Project 4: Serverless Security Alert System on AWS
 
 ![AWS](https://img.shields.io/badge/AWS-%23232F3E.svg?style=for-the-badge&logo=amazon-aws&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-%235835CC.svg?style=for-the-badge&logo=terraform&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-%232496ED.svg?style=for-the-badge&logo=docker&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-%233776AB.svg?style=for-the-badge&logo=python&logoColor=white)
 
-## 🎯 Objetivo del Proyecto
+## 🎯 Project Objective
 
-Este proyecto implementa un sistema de análisis de logs de seguridad totalmente automatizado y sin servidor (serverless) en la nube de AWS. El sistema está diseñado para detectar actividad sospechosa en tiempo real, analizando archivos de log que se suben a un bucket de S3.
-
----
-
-## ⚙️ Arquitectura y Flujo de Trabajo
-
-El sistema sigue una arquitectura manejada por eventos, asegurando eficiencia y bajo costo.
-
-1.  **Ingesta (S3):** Un archivo de log (ej. `access.log`) es subido a un bucket de AWS S3.
-2.  **Disparador (S3 Event):** La subida del archivo dispara automáticamente una notificación de evento.
-3.  **Procesamiento (Lambda):** Una función AWS Lambda, desplegada como una imagen de contenedor Docker, se activa por el evento.
-4.  **Análisis:** La función descarga el archivo de log, lo analiza usando Python para identificar las 10 direcciones IP más frecuentes.
-5.  **Observabilidad (CloudWatch):** El resultado del análisis se imprime en los logs de Amazon CloudWatch para su monitoreo y revisión.
-
-[Archivo .log] -> [AWS S3 Bucket] -> [Evento] -> [AWS Lambda] -> [Análisis Python] -> [Amazon CloudWatch]
-
+This project implements a fully automated, serverless security log analysis system on AWS. The system is designed to detect suspicious activity in real-time by analyzing log files uploaded to an S3 bucket.
 
 ---
 
-## 🛠️ Tecnologías y Habilidades Demostradas
+## ⚙️ Architecture and Workflow
 
-Este proyecto demuestra competencia en un stack de tecnologías moderno y demandado en el sector de Cloud y DevOps.
+The system follows an event-driven architecture, ensuring efficiency and low cost.
 
-* **Infraestructura como Código (IaC):**
-    * **Terraform:** Toda la infraestructura en AWS (S3, IAM Roles, Lambda, ECR) es definida y gestionada como código, permitiendo despliegues repetibles y consistentes.
-* **Computación Serverless:**
-    * **AWS Lambda:** Uso de funciones como servicio para procesamiento de datos sin necesidad de gestionar servidores.
-* **Contenedores:**
-    * **Docker:** Creación de un `Dockerfile` para empaquetar la aplicación y sus dependencias.
-    * **Amazon ECR:** Almacenamiento y gestión de la imagen de contenedor en un registro privado.
-* **Desarrollo y Scripting:**
-    * **Python:** Script para el análisis de datos (conteo de IPs).
+1.  **Ingestion (S3):** A log file (e.g., `access.log`) is uploaded to an AWS S3 bucket.
+2.  **Trigger (S3 Event):** The file upload automatically triggers an event notification.
+3.  **Processing (Lambda):** An AWS Lambda function, deployed as a Docker container image, is activated by the event.
+4.  **Analysis:** The function downloads the log file and analyzes it using Python to identify the top 10 most frequent IP addresses.
+5.  **Observability (CloudWatch):** The result of the analysis is printed to Amazon CloudWatch Logs for monitoring and review.
+
+[.log File] -> [AWS S3 Bucket] -> [Event] -> [AWS Lambda] -> [Python Analysis] -> [Amazon CloudWatch]
+
+
+---
+
+## 🛠️ Technologies and Skills Demonstrated
+
+This project demonstrates proficiency in a modern and in-demand tech stack within the Cloud and DevOps sector.
+
+* **Infrastructure as Code (IaC):**
+    * **Terraform:** The entire AWS infrastructure (S3, IAM Roles, Lambda, ECR) is defined and managed as code, allowing for repeatable and consistent deployments.
+* **Serverless Computing:**
+    * **AWS Lambda:** Use of Functions as a Service for data processing without managing servers.
+* **Containers:**
+    * **Docker:** Creation of a `Dockerfile` to package the application.
+    * **Amazon ECR:** Storage and management of the container image in a private registry.
+* **Development & Scripting:**
+    * **Python:** Scripting for data analysis (IP counting).
 * **Cloud (AWS):**
-    * **S3:** Almacenamiento de objetos y configuración de disparadores de eventos.
-    * **IAM:** Gestión de roles y permisos siguiendo el principio de mínimo privilegio.
-    * **CloudWatch:** Monitoreo y centralización de logs.
+    * **S3:** Object storage and event trigger configuration.
+    * **IAM:** Management of roles and permissions following the principle of least privilege.
+    * **CloudWatch:** Monitoring and log aggregation.
 
 ---
 
-## 🚀 Despliegue y Ejecución
+## 🚀 Deployment and Execution
 
-1.  Configurar las credenciales de AWS.
-2.  Navegar a la carpeta `terraform/` y ejecutar `terraform init`.
-3.  Ejecutar el proceso de despliegue en dos fases para crear el repositorio ECR y luego subir la imagen de Docker.
-4.  Ejecutar `terraform apply` una última vez para desplegar la función Lambda.
-5.  Subir un archivo `.log` al bucket de S3 para probar el sistema.
+1.  Configure AWS credentials.
+2.  Navigate to the `terraform/` directory and run `terraform init`.
+3.  Execute the two-phase deployment process to create the ECR repository and then build/push the Docker image.
+4.  Run `terraform apply` a final time to deploy the Lambda function.
+5.  Upload a `.log` file to the S3 bucket to test the system.
