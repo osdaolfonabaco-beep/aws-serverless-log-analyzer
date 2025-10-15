@@ -1,0 +1,19 @@
+# Entornos virtuales de Python
+venv/
+*.pyc
+__pycache__/
+
+# Archivos de Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+*.tfvars
+
+# Artefactos de construcción que generamos
+function.zip
+lambda_layer.zip
+python_layer/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
