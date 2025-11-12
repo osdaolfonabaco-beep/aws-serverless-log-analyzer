@@ -1,4 +1,4 @@
-# Project 4: Serverless Security Alert System on AWS
+# Project : Serverless Security Alert System on AWS
 
 ![AWS](https://img.shields.io/badge/AWS-%23232F3E.svg?style=for-the-badge&logo=amazon-aws&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-%235835CC.svg?style=for-the-badge&logo=terraform&logoColor=white)
